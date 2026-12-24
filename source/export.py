@@ -83,6 +83,9 @@ for a in anims:
         for j in range(3):
             for i in range(2):
                 (A2 if j==0 else A1)[(y+j)*W+x+i]=fa+FT[j][i]
+    elif a[0][0]=='I':
+        for i in range(a[3]):
+            if not A1[a[2]*W+a[1]+i]: A1[a[2]*W+a[1]+i]=fa+LT[a[0][1:]]
     else:
         _,x,y,n=a
         for i in range(int(n)): A3[int(round(y))*W+int(x)+i]=fa+LT[a[0][1:]]
@@ -122,10 +125,10 @@ for k,(x,y,w,h) in AREAS.items(): area(k,x,y,w,h)
 FIRE='https://wynner-hangout-47337.map-storage.workadventu.re/assets/sounds/eshan-town-fire-9f617503-4686-458d-8783-6bd4d26b1b46.mp3'
 GU=['https://codenames.game/','https://garticphone.com/','https://skribbl.io/','https://smashkarts.io/'];GN=['Codenames','Gartic Phone','Skribbl','Smash Karts']
 for n,(gx,gy,gw,gh) in enumerate(GT): area('game-%d'%(n+1),gx,gy,gw,gh,openTab=GU[n],openWebsiteTrigger='onaction',openWebsiteTriggerMessage='Press SPACE to play '+GN[n]+'. One person makes the room and shares the link in the chat.')
-for n,(x,y) in enumerate(fireT): area('fire-%d'%(n+1),x-3,y-1,8,7,playAudio=FIRE,audioLoop=True,audioVolume=0.4)
+for n,(x,y) in enumerate(fireT): area('fire-%d'%(n+1),*((65,18,14,9) if 64<=x<80 and y<20 else (x-3,y-1,8,7)),playAudio=FIRE,audioLoop=True,audioVolume=0.4)
 x,y,w,h,_=INFO['wc'];area('quiet-restroom',x,y+2,w,h-2,silent=True)
 x,y,w,h,_=INFO['cinema'];area('screen',x+1,y+2,w-2,h-3,openWebsite='https://www.youtube.com/embed/KBlHSWJIN50?autoplay=1',openWebsiteTrigger='onaction',openWebsiteTriggerMessage='Press SPACE to start the film',openWebsitePolicy='autoplay; fullscreen; encrypted-media',openWebsiteWidth=55.0)
-area('say-welcome',47,83,6,3);area('say-hunt',46,49,8,3)
+area('say-welcome',47,83,6,3);area('say-hunt',46,49,8,3);area('say-chalet',71,24,2,3)
 for n,(x,y) in enumerate(GP): area('say-gift-%d'%(n+1),int(x)-1,int(y)-2,3,3)
 off=lambda d,f:[v+f-1 if v else 0 for v in d]
 Ld=[(n,off(d,fg)) for n,d in Ld];Ab=[(n,off(d,fo)) for n,d in Ab];Rf=[(n,off(d,fo)) for n,d in Rf]
@@ -134,12 +137,12 @@ layers[0]['opacity']=1
 m={'compressionlevel':-1,'width':W,'height':H,'infinite':False,'layers':layers,'nextlayerid':950,'nextobjectid':oid[0]+1,'orientation':'orthogonal','renderorder':'right-down','tiledversion':'1.10.2','tileheight':T,'tilewidth':T,'type':'map','version':'1.10','tilesets':tilesets,
  'properties':[{'name':'mapName','type':'string','value':'JOJOBA Town'},{'name':'mapDescription','type':'string','value':'A winter town to visit and play in'},{'name':'mapCopyright','type':'string','value':'JOJOBA Town. Based on Christmas Getaway by Julio (https://withjulio.com) for WorkAdventure (https://workadventu.re). License: CC-BY-SA 3.0'},{'name':'script','type':'string','value':'jojoba.js'}]}
 json.dump(m,open(out+'jojoba-town.tmj','w'),separators=(',',':'))
-SAY={'say-welcome':'Welcome to JOJOBA Town! I am Eshan, your host, and today you are on holiday. Follow the lane up to the big tree and look around.',
-'say-hunt':'GIFT HUNT: 4 presents are hidden around the village and each one holds a letter. The first is on the west side, near the wooden barn.',
-'say-gift-1':'You found gift 1! Your letter is S. Next: walk out onto the ice.',
-'say-gift-2':'You found gift 2! Your letter is N. Next: look past the reindeer.',
-'say-gift-3':'You found gift 3! Your letter is O. Last one: it is warm inside, by the food in Eshan\'s chalet.',
-'say-gift-4':'You found gift 4! Your letter is W. Put them together and be the first to shout the word at the big tree!'}
+SAY={'say-welcome':'Welcome to JOJOBA Town! I am Eshan, your host, and today you are on holiday. Follow the lane past the big tree, then up and right to my chalet. The fire is on.',
+'say-chalet':'Welcome to my chalet! Take a seat by the fire and make yourself at home.',
+'say-hunt':'GIFT HUNT: 3 presents, one for each guest, and each hides a letter. 1: by the wooden barn in the west. 2: out on the ice. 3: past the reindeer. Bring your letters to Eshan by the fire!',
+'say-gift-1':'You found a present! Your letter is J. Take it to Eshan by the fire in his chalet.',
+'say-gift-2':'You found a present! Your letter is O. Take it to Eshan by the fire in his chalet.',
+'say-gift-3':'You found a present! Your letter is Y. Take it to Eshan by the fire in his chalet.'}
 open(out+'jojoba.js','w').write('''// JOJOBA Town: roofs open while you are inside, and the village talks to you
 const rooms=%s;
 const say=%s;

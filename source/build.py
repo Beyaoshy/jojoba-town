@@ -345,17 +345,62 @@ furn(fireplace(),33.4,19.3);flame(33.4,19.35,False)
 for cx,by in((25,24.6),(31.2,24.6)): 
     furn(t(tb,3,14,1,1,True).resize((46,46),0),cx,by);furn(t(se,1,13,1,1,True) if False else t(se,1,12,1,2,True),cx-1.25,by,False);furn(t(se,2,12,1,2,True),cx+1.25,by,False);ground.alpha_composite(t(mi,8,5),(int(cx*T-18),int(by*T-50)))
 furn(t(se,4,3,2,2,True) if False else t(se,3,4,3,2,True),32.9,22.3);furn(t(de,6,6,1,2,True),23.7,25.8)
-# Eshan's house: lounge left, dining right, wall art
-rug(66,19,5,4,(52,86,120),(230,214,170));furn(t(se,3,0,3,2,True),68.5,20.4);furn(t(tb,2,17,2,2,True),68.5,22.2);ground.alpha_composite(t(mi,9,5),(68*T+8,21*T-2))
-furn(t(se,3,7,1,1) if False else t(se,4,6,1,2,True),66.4,22.8,False);furn(t(se,5,6,1,2,True),70.6,22.8,False)
-wallput(t(de,0,0,2,1,True),68.5,16.45);wallput(t(de,2,0,1,1,True),66,16.45);wallput(t(de,0,2,2,1,True),75,16.45)
-furn(fireplace(),71.9,18.3);flame(71.9,18.35,False)
-furn(t(of,10,1,2,3,True),77.9,19.0);furn(longtable(0,0,1),75.6,23.4)
-for k in(74.6,76.5): furn(t(se,0,9,1,2,True),k,20.6,False)
-for k in(74.6,76.5): furn(t(se,8,11,1,1,True),k,24.4,False)
-for k,ds in((74.3,(2,9)),(75.5,(3,10)),(76.4,(6,9))): ground.alpha_composite(t(mi,*ds),(int(k*T-6),int(21.3*T)))
-furn(D(1405,160,1493,296),66,25.9);furn(t(de,1,6,2,2,True) if False else t(de,3,6,1,2,True),78.3,25.8)
-for a,b,c in((67.1,25.8,(785,570,818,600)),(67.6,25.95,(845,620,883,655))): furn(D(*c),a,b,False)
+# ---------- the party chalet ----------
+def tintred(sp,c=(196,52,56)):
+    a=np.asarray(sp).copy();l=a[...,:3].astype('f4').mean(-1)/150
+    for q in range(3): a[...,q]=np.clip(l*c[q],0,255)
+    return Image.fromarray(a.astype('u1'))
+gx0,gy0=64*T,16*T
+# log wall, darker and warmer
+lw=timber(16*T-24,2*T-8,(138,82,48));ground.alpha_composite(lw,(gx0+12,gy0+2))
+rug(67,19,10,6,(142,34,42),(232,196,112));dd=ImageDraw.Draw(ground)
+for k in range(5):
+    cx0=int((68.5+k*1.75)*T);dd.polygon([(cx0,int(19.55*T)),(cx0+9,int(19.55*T)+9),(cx0,int(19.55*T)+18),(cx0-9,int(19.55*T)+9)],fill=(232,196,112))
+    dd.polygon([(cx0,int(23.95*T)),(cx0+9,int(23.95*T)+9),(cx0,int(23.95*T)+18),(cx0-9,int(23.95*T)+9)],fill=(232,196,112))
+# grand fireplace
+fp=stone(176,110);fd=ImageDraw.Draw(fp);fd.rectangle((46,42,129,109),fill=(28,18,20),outline=(84,60,48),width=3);fd.pieslice((46,22,129,84),180,360,fill=(28,18,20),outline=(84,60,48))
+fd.rectangle((0,16,175,27),fill=(122,72,42),outline=(56,32,22));fd.line((2,18,173,18),fill=(170,112,68))
+def sock(c):
+    i=Image.new('RGBA',(16,24));d=ImageDraw.Draw(i);d.rectangle((3,4,10,17),fill=c);d.rounded_rectangle((3,14,15,22),3,fill=c);d.rectangle((2,0,11,5),fill=(246,248,252));return i
+for q,c in enumerate(((200,40,48),(46,128,72),(200,40,48),(46,128,72))): fp.alpha_composite(sock(c),((6,25,136,155)[q],28))
+def candle():
+    i=Image.new('RGBA',(8,18));d=ImageDraw.Draw(i);d.rectangle((2,7,5,17),fill=(250,240,214));d.ellipse((1,0,6,8),fill=(255,190,70));d.ellipse((2,2,5,6),fill=(255,246,190));return i
+for q in(10,24,146,160): fp.alpha_composite(candle(),(q,-0))
+ground.alpha_composite(fp,(int(72*T-88),19*T-110));gl=D(38,848,155,890);gl=gl.resize((150,gl.height*150//gl.width),0);ground.alpha_composite(gl,(int(72*T-75),19*T-96))
+coll[18,69:75]=True;anims.append(('fire',71,19-2.15));busy[17:26,65:79]=True
+# windows with the snow outside, wreaths, pictures, shelves
+def nightwin():
+    i=Image.new('RGBA',(44,40),(66,38,26,255));d=ImageDraw.Draw(i);d.rectangle((4,4,39,33),fill=(38,54,112));d.polygon([(4,33),(14,18),(22,28),(31,15),(39,30),(39,33)],fill=(206,222,250))
+    for a0,b0 in((9,8),(18,12),(27,7),(35,12),(12,14),(24,18)): d.point([(a0,b0),(a0+1,b0)],fill=(255,255,255))
+    d.line((21,4,21,33),fill=(66,38,26),width=2);d.rectangle((0,33,43,39),fill=(240,247,255));return i
+def wreath():
+    i=Image.new('RGBA',(26,28));d=ImageDraw.Draw(i);d.ellipse((1,1,24,24),outline=(44,120,62),width=6)
+    for a0 in range(0,360,45): x0=12+9*math.cos(math.radians(a0));y0=12+9*math.sin(math.radians(a0));d.ellipse((x0-1,y0-1,x0+2,y0+2),fill=(222,44,52))
+    d.polygon([(6,20),(12,23),(18,20),(18,27),(12,24),(6,27)],fill=(222,44,52));return i
+for k in(67.8,76.2): wallput(nightwin(),k,16.25)
+for k in(68.92,75.08): wallput(wreath(),k,16.4)
+furn(t(of,10,1,2,3,True),78.0,19.0);furn(t(of,10,1,2,3,True).transpose(0),66.0,19.0)
+# seats for everyone, all looking at the fire
+sf=tintred(t(se,3,0,3,2,True));furn(sf,68.35,21.0,False);furn(sf,75.65,21.0,False)
+furn(tintred(t(se,4,6,1,2,True),(178,120,66)),68.7,23.4,False);furn(tintred(t(se,5,6,1,2,True),(178,120,66)),75.3,23.4,False)
+for k,c in((69.8,7),(70.75,10),(73.25,10),(74.2,7)): furn(tintred(t(se,c,12,1,1,True),(200,60,58) if c==7 else (52,124,78)),k,24.5,False)
+rt=t(tb,3,14,1,1,True).resize((58,58),0);furn(rt,72,22.9)
+for a0,b0,q in((71.0,20.95,(9,5)),(72.0,20.95,(9,5)),(71.5,21.2,(3,10)),): ground.alpha_composite(t(mi,*q),(int(a0*T),int(b0*T)))
+# the feast
+furn(longtable(0,0,2),76.3,26.0) if False else furn(longtable(0,0,1),77.4,26.0)
+for k,ds in((76.3,(2,9)),(77.1,(3,10)),(77.9,(1,9))): ground.alpha_composite(t(mi,*ds),(int(k*T-6),int(23.7*T)))
+# the tree and a pile of presents
+bt=D(1175,160,1263,296);bt=bt.resize((bt.width*3//2,bt.height*3//2),0);furn(bt,66.6,25.9,False);coll[24:26,65:68]=True
+for a0,b0,c in((68.3,25.5,(845,620,883,655)),(68.9,25.95,(893,660,925,693)),(69.5,25.6,(845,575,877,610)),(65.5,25.98,(785,570,818,600)),(67.9,25.98,(785,620,803,655))): furn(D(*c),a0,b0,False)
+coll[25,68:70]=True
+bn=signboard('MERRY CHRISTMAS',10,snow=False);ground.alpha_composite(bn,(int(72*T-bn.width/2),16*T-22))
+for x0,n in((65,4),(75,4)): anims.append(('Iy',x0,16,n))
+# firelight: amber pool from the hearth, soft dusk in the corners
+rg=(65*T-20,16*T,79*T+20,26*T);ar=np.asarray(ground).copy();sub=ar[rg[1]:rg[3],rg[0]:rg[2],:3].astype('f4');yy2,xx2=np.mgrid[0:sub.shape[0],0:sub.shape[1]]
+def pool(cx,cy,rad): return np.clip(1-np.hypot((xx2+rg[0]-cx*T)/1.35,yy2+rg[1]-cy*T)/(rad*T),0,1)
+g1=pool(72,19,6.2);g2=np.maximum(pool(66.6,24.4,3),pool(77.2,24.6,3))*.55;lt=np.clip(.70+.52*g1+.36*g2,0,1.18)[...,None]
+sub=sub*lt*np.array([1.06,.97,.86])+np.array([46,22,2])*np.maximum(g1,g2)[...,None]**1.4;ar[rg[1]:rg[3],rg[0]:rg[2],:3]=np.clip(sub,0,255).astype('u1')
+ground.paste(Image.fromarray(ar))
 # Game house: 4 stations with coloured rugs
 GT=[]
 cols=[((150,52,58),'CODENAMES'),((60,120,74),'GARTIC PHONE'),((60,96,160),'SKRIBBL'),((176,120,44),'SMASH KARTS')]
@@ -510,8 +555,9 @@ post('CAMPFIRE',28.5,80.6);post('FROZEN LAKE',66.5,52.4);post("SANTA'S CORNER",6
 # ---------- gifts ----------
 GIFTS=[(17.5,33.4,(785,620,803,655),1),(80.5,60.6,(1000,0,0,0),2),(78.5,70.6,None,3),(56.6,25.9,None,4)]
 gf=[D(893,660,925,693),D(845,575,877,610),D(893,735,925,768) if False else D(785,570,818,600),D(845,620,883,655)]
-GP=[(21.6,52.6),(80,56),(77.6,83.4),(77.6,21.9)]
+GP=[(21.6,52.6),(80,56),(77.6,83.4)]
 for s,(x,y) in zip(gf,GP): furn(s,x,y,False);busy[int(y)-2:int(y)+2,int(x)-2:int(x)+3]=True
+post("ESHAN'S CHALET >",57.6,32.2,10)
 # ---------- forest ----------
 def pine(h,seed):
     r=random.Random(seed);w=int(h*.62);i=Image.new('RGBA',(w+6,h));d=ImageDraw.Draw(i);c=(w+6)//2;g=r.choice([(38,84,74),(44,94,70),(34,76,80)])

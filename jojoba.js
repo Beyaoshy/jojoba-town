@@ -1,12 +1,12 @@
 // JOJOBA Town: roofs open while you are inside, and the village talks to you
 const rooms=["roof-hall", "roof-cafe", "roof-home", "roof-games", "roof-cinema", "roof-office", "roof-team1", "roof-team2", "roof-team3", "roof-team4", "roof-wc"];
 const say={
- "say-welcome": "Welcome to JOJOBA Town! I am Eshan, your host, and today you are on holiday. Follow the lane up to the big tree and look around.",
- "say-hunt": "GIFT HUNT: 4 presents are hidden around the village and each one holds a letter. The first is on the west side, near the wooden barn.",
- "say-gift-1": "You found gift 1! Your letter is S. Next: walk out onto the ice.",
- "say-gift-2": "You found gift 2! Your letter is N. Next: look past the reindeer.",
- "say-gift-3": "You found gift 3! Your letter is O. Last one: it is warm inside, by the food in Eshan's chalet.",
- "say-gift-4": "You found gift 4! Your letter is W. Put them together and be the first to shout the word at the big tree!"
+ "say-welcome": "Welcome to JOJOBA Town! I am Eshan, your host, and today you are on holiday. Follow the lane past the big tree, then up and right to my chalet. The fire is on.",
+ "say-chalet": "Welcome to my chalet! Take a seat by the fire and make yourself at home.",
+ "say-hunt": "GIFT HUNT: 3 presents, one for each guest, and each hides a letter. 1: by the wooden barn in the west. 2: out on the ice. 3: past the reindeer. Bring your letters to Eshan by the fire!",
+ "say-gift-1": "You found a present! Your letter is J. Take it to Eshan by the fire in his chalet.",
+ "say-gift-2": "You found a present! Your letter is O. Take it to Eshan by the fire in his chalet.",
+ "say-gift-3": "You found a present! Your letter is Y. Take it to Eshan by the fire in his chalet."
 };
 WA.onInit().then(()=>{
   for(const r of rooms){
