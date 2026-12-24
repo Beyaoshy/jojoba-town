@@ -353,10 +353,9 @@ def tintred(sp,c=(196,52,56)):
 gx0,gy0=64*T,16*T
 # log wall, darker and warmer
 lw=timber(16*T-24,2*T-8,(138,82,48));ground.alpha_composite(lw,(gx0+12,gy0+2))
-rug(67,19,10,6,(142,34,42),(232,196,112));dd=ImageDraw.Draw(ground)
-for k in range(5):
-    cx0=int((68.5+k*1.75)*T);dd.polygon([(cx0,int(19.55*T)),(cx0+9,int(19.55*T)+9),(cx0,int(19.55*T)+18),(cx0-9,int(19.55*T)+9)],fill=(232,196,112))
-    dd.polygon([(cx0,int(23.95*T)),(cx0+9,int(23.95*T)+9),(cx0,int(23.95*T)+18),(cx0-9,int(23.95*T)+9)],fill=(232,196,112))
+exec(open('./desi.py').read())
+qa=qaleen(372,196);ground.alpha_composite(qa,(int(72*T-qa.width/2),int(19.12*T)));dd=ImageDraw.Draw(ground)
+trk=truckart(16*T-24);ground.alpha_composite(trk,(gx0+12,gy0+2))
 # grand fireplace
 fp=stone(176,110);fd=ImageDraw.Draw(fp);fd.rectangle((46,42,129,109),fill=(28,18,20),outline=(84,60,48),width=3);fd.pieslice((46,22,129,84),180,360,fill=(28,18,20),outline=(84,60,48))
 fd.rectangle((0,16,175,27),fill=(122,72,42),outline=(56,32,22));fd.line((2,18,173,18),fill=(170,112,68))
@@ -377,18 +376,22 @@ def wreath():
     i=Image.new('RGBA',(26,28));d=ImageDraw.Draw(i);d.ellipse((1,1,24,24),outline=(44,120,62),width=6)
     for a0 in range(0,360,45): x0=12+9*math.cos(math.radians(a0));y0=12+9*math.sin(math.radians(a0));d.ellipse((x0-1,y0-1,x0+2,y0+2),fill=(222,44,52))
     d.polygon([(6,20),(12,23),(18,20),(18,27),(12,24),(6,27)],fill=(222,44,52));return i
-for k in(67.8,76.2): wallput(nightwin(),k,16.25)
-for k in(68.92,75.08): wallput(wreath(),k,16.4)
+for k in(67.66,76.34): wallput(jharokha(),k,16.42)
+ground.alpha_composite(rabab(),(int(68.83*T-13),int(16.5*T)));wallput(chakra().resize((28,28),0),75.17,16.75)
 furn(t(of,10,1,2,3,True),78.0,19.0);furn(t(of,10,1,2,3,True).transpose(0),66.0,19.0)
 # seats for everyone, all looking at the fire
-sf=tintred(t(se,3,0,3,2,True));furn(sf,68.35,21.0,False);furn(sf,75.65,21.0,False)
-furn(tintred(t(se,4,6,1,2,True),(178,120,66)),68.7,23.4,False);furn(tintred(t(se,5,6,1,2,True),(178,120,66)),75.3,23.4,False)
-for k,c in((69.8,7),(70.75,10),(73.25,10),(74.2,7)): furn(tintred(t(se,c,12,1,1,True),(200,60,58) if c==7 else (52,124,78)),k,24.5,False)
-rt=t(tb,3,14,1,1,True).resize((58,58),0);furn(rt,72,22.9)
-for a0,b0,q in((71.0,20.95,(9,5)),(72.0,20.95,(9,5)),(71.5,21.2,(3,10)),): ground.alpha_composite(t(mi,*q),(int(a0*T),int(b0*T)))
+sf=tintred(t(se,3,0,3,2,True),(34,122,98));
+for k in(68.2,75.7):
+    furn(sf,k,21.0,False)
+    for o0,c in((-1.0,((214,60,70),(250,200,70),(255,240,200))),(1.0,((230,140,40),(120,24,60),(255,240,200)))):
+        tk=takia(*c).resize((30,17),0);ground.alpha_composite(tk,(int((k+o0)*T-15),int(20.12*T)))
+furn(peerhi((160,34,60),(250,196,60)),68.5,23.5,False);furn(peerhi((28,92,120),(250,196,60)),75.5,23.5,False)
+for k,c in((69.7,((180,34,54),(250,196,60),(255,236,190))),(71.0,((26,100,96),(250,196,60),(240,120,60))),(73.0,((26,100,96),(250,196,60),(240,120,60))),(74.3,((180,34,54),(250,196,60),(255,236,190)))): furn(takia(*c),k,24.95,False)
+for k in(69.62,74.38): furn(fanoos(),k,19.75,False)
+furn(samovar(),78.12,21.9);coll[21,77:79]=True
 # the feast
-furn(longtable(0,0,2),76.3,26.0) if False else furn(longtable(0,0,1),77.4,26.0)
-for k,ds in((76.3,(2,9)),(77.1,(3,10)),(77.9,(1,9))): ground.alpha_composite(t(mi,*ds),(int(k*T-6),int(23.7*T)))
+furn(longtable(0,0,1),77.4,26.0);aj=ajrak(84,58);ground.alpha_composite(aj,(int(77.4*T-42),int(23.35*T)))
+for x0,y0,q in((76.0,23.45,'naan'),(77.55,23.5,'karahi'),(76.75,24.2,'biryani')): ground.alpha_composite(dish(q),(int(x0*T),int(y0*T)))
 # the tree and a pile of presents
 bt=D(1175,160,1263,296);bt=bt.resize((bt.width*3//2,bt.height*3//2),0);furn(bt,66.6,25.9,False);coll[24:26,65:68]=True
 for a0,b0,c in((68.3,25.5,(845,620,883,655)),(68.9,25.95,(893,660,925,693)),(69.5,25.6,(845,575,877,610)),(65.5,25.98,(785,570,818,600)),(67.9,25.98,(785,620,803,655))): furn(D(*c),a0,b0,False)

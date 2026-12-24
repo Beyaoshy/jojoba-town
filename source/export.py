@@ -138,7 +138,7 @@ m={'compressionlevel':-1,'width':W,'height':H,'infinite':False,'layers':layers,'
  'properties':[{'name':'mapName','type':'string','value':'JOJOBA Town'},{'name':'mapDescription','type':'string','value':'A winter town to visit and play in'},{'name':'mapCopyright','type':'string','value':'JOJOBA Town. Based on Christmas Getaway by Julio (https://withjulio.com) for WorkAdventure (https://workadventu.re). License: CC-BY-SA 3.0'},{'name':'script','type':'string','value':'jojoba.js'}]}
 json.dump(m,open(out+'jojoba-town.tmj','w'),separators=(',',':'))
 SAY={'say-welcome':'Welcome to JOJOBA Town! I am Eshan, your host, and today you are on holiday. Follow the lane past the big tree, then up and right to my chalet. The fire is on.',
-'say-chalet':'Welcome to my chalet! Take a seat by the fire and make yourself at home.',
+'say-chalet':'Khush amdeed! Welcome to my chalet. Sit by the fire, the chai is hot and the biryani is ready.',
 'say-hunt':'GIFT HUNT: 3 presents, one for each guest, and each hides a letter. 1: by the wooden barn in the west. 2: out on the ice. 3: past the reindeer. Bring your letters to Eshan by the fire!',
 'say-gift-1':'You found a present! Your letter is J. Take it to Eshan by the fire in his chalet.',
 'say-gift-2':'You found a present! Your letter is O. Take it to Eshan by the fire in his chalet.',
