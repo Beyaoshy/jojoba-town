@@ -3,8 +3,7 @@
 A winter village map for WorkAdventure.
 
 - `jojoba-town.tmj` - the map
-- `jojoba.js` - opens the roofs when you walk inside and shows the gift hunt messages
-- `*.png` - map artwork
+- `files/` - the artwork, and the script that opens the roofs and shows the messages. Names carry a version code so old and new files never mix.
 - `source/` - the scripts that draw the map
 
 ## Credits
