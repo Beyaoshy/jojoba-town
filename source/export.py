@@ -157,6 +157,7 @@ WA.onInit().then(()=>{
   }
 });
 '''%(json.dumps(list(AREAS)),json.dumps(SAY,indent=1)))
+open(out+'jojoba.js','a').write(open('./clock.js').read())
 # reachability from start
 from collections import deque
 q=deque([(49,94)]);seen={(49,94)}
