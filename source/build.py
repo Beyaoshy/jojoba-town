@@ -393,7 +393,6 @@ for k,ds in((76.3,(2,9)),(77.1,(3,10)),(77.9,(1,9))): ground.alpha_composite(t(m
 bt=D(1175,160,1263,296);bt=bt.resize((bt.width*3//2,bt.height*3//2),0);furn(bt,66.6,25.9,False);coll[24:26,65:68]=True
 for a0,b0,c in((68.3,25.5,(845,620,883,655)),(68.9,25.95,(893,660,925,693)),(69.5,25.6,(845,575,877,610)),(65.5,25.98,(785,570,818,600)),(67.9,25.98,(785,620,803,655))): furn(D(*c),a0,b0,False)
 coll[25,68:70]=True
-bn=signboard('MERRY CHRISTMAS',10,snow=False);ground.alpha_composite(bn,(int(72*T-bn.width/2),16*T-22))
 for x0,n in((65,4),(75,4)): anims.append(('Iy',x0,16,n))
 # firelight: amber pool from the hearth, soft dusk in the corners
 rg=(65*T-20,16*T,79*T+20,26*T);ar=np.asarray(ground).copy();sub=ar[rg[1]:rg[3],rg[0]:rg[2],:3].astype('f4');yy2,xx2=np.mgrid[0:sub.shape[0],0:sub.shape[1]]
