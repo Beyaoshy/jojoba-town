@@ -551,13 +551,13 @@ for n,(x,y) in enumerate(((44.5,31.5),(55.5,31.5),(39,28-.6),(61,27.4),(45,57),(
 SG={}
 def post(txt,x,y,size=11):
     s=signboard(txt,size);i=Image.new('RGBA',(s.width,s.height+20));d=ImageDraw.Draw(i);d.rectangle((s.width//2-3,s.height-4,s.width//2+3,s.height+19),fill=(104,64,44),outline=(48,28,20));i.alpha_composite(s,(0,0));put(i,x,y,.6,(int(x),int(y)-1,1,1))
-post('CAMPFIRE',28.5,80.6);post('FROZEN LAKE',66.5,52.4);post("SANTA'S CORNER",66,79.9);post('< GAMES   CINEMA >',50.5,56.6);post('< CAFE   HALL   HOME >',45.6,33.4,10) if False else None
+post('CAMPFIRE',28.5,80.6);post('FROZEN LAKE',66.5,52.4);post("HABIBI'S CORNER",66,79.9);post('< GAMES   CINEMA >',50.5,56.6);post('< CAFE   HALL   HOME >',45.6,33.4,10) if False else None
 # ---------- gifts ----------
 GIFTS=[(17.5,33.4,(785,620,803,655),1),(80.5,60.6,(1000,0,0,0),2),(78.5,70.6,None,3),(56.6,25.9,None,4)]
 gf=[D(893,660,925,693),D(845,575,877,610),D(893,735,925,768) if False else D(785,570,818,600),D(845,620,883,655)]
 GP=[(21.6,52.6),(80,56),(77.6,83.4)]
 for s,(x,y) in zip(gf,GP): furn(s,x,y,False);busy[int(y)-2:int(y)+2,int(x)-2:int(x)+3]=True
-post("ESHAN'S CHALET >",57.6,32.2,10)
+post("ESHAN'S CHALET >",56.2,33.7,10)
 # ---------- forest ----------
 def pine(h,seed):
     r=random.Random(seed);w=int(h*.62);i=Image.new('RGBA',(w+6,h));d=ImageDraw.Draw(i);c=(w+6)//2;g=r.choice([(38,84,74),(44,94,70),(34,76,80)])
