@@ -127,6 +127,8 @@ x,y,w,h,_=INFO['wc'];area('quiet-restroom',x,y+2,w,h-2,silent=True)
 x,y,w,h,_=INFO['cinema'];area('screen',x+1,y+2,w-2,h-3,openWebsite='https://www.youtube.com/embed/KBlHSWJIN50?autoplay=1',openWebsiteTrigger='onaction',openWebsiteTriggerMessage='Press SPACE to start the film',openWebsitePolicy='autoplay; fullscreen; encrypted-media',openWebsiteWidth=55.0)
 area('say-welcome',47,83,6,3);area('say-hunt',46,49,8,3)
 for n,(x,y) in enumerate(GP): area('say-gift-%d'%(n+1),int(x)-1,int(y)-2,3,3)
+off=lambda d,f:[v+f-1 if v else 0 for v in d]
+Ld=[(n,off(d,fg)) for n,d in Ld];Ab=[(n,off(d,fo)) for n,d in Ab];Rf=[(n,off(d,fo)) for n,d in Rf]
 layers=[tl('start',start),tl('collisions',cd)]+[tl(n,d) for n,d in Ld]+[tl('ground/animals',B),tl('ground/fire',A1),{'draworder':'topdown','id':900,'name':'floorLayer','objects':objs,'opacity':1,'type':'objectgroup','visible':True,'x':0,'y':0}]+[tl(n,d) for n,d in Ab]+[tl('above/fire',A2)]+[tl(n,d,False) for n,d in Rf]+[tl('roof-'+k+'-lights',d,False) for k,d in RL.items()]+[tl('above/lights',A3),tl('above/snow',SF)]
 layers[0]['opacity']=1
 m={'compressionlevel':-1,'width':W,'height':H,'infinite':False,'layers':layers,'nextlayerid':950,'nextobjectid':oid[0]+1,'orientation':'orthogonal','renderorder':'right-down','tiledversion':'1.10.2','tileheight':T,'tilewidth':T,'type':'map','version':'1.10','tilesets':tilesets,
