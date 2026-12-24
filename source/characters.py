@@ -25,6 +25,9 @@ def ajrak(s,x0,y0,x1,y1):
         for x in range(x0,x1+1):
             m=(x+y)%4; s.r(x,y,x,y,'r' if m in(0,2) else 'ind' if m==1 else 'rd')
             if (x-x0)%3==1 and (y-y0)%3==1: s.r(x,y,x,y,'km')
+def eye(s,x,y,hl=0):
+    s.r(x+1,y,x+2,y+3,'k'); s.r(x,y+1,x+3,y+2,'k')   # round 4x4
+    s.r(x+1+hl,y+1,x+1+hl,y+1,'w')
 def legs(s,f,b):
     for n,(x0,x1) in enumerate(((11,14),(17,20))):
         up=2 if (f==0 and n==0) or (f==2 and n==1) else 0
@@ -44,10 +47,8 @@ def front(f):
     # head
     s.r(9,8+b,22,14+b,'sk'); s.r(10,15+b,21,15+b,'sk'); s.r(11,16+b,20,16+b,'skd'); s.r(8,11+b,8,13+b,'sk'); s.r(23,11+b,23,13+b,'skd')
     s.r(9,8+b,22,8+b,'hair'); s.r(9,9+b,9,11+b,'hair'); s.r(22,9+b,22,11+b,'hair'); s.r(10,9+b,11,9+b,'hair'); s.r(20,9+b,21,9+b,'hair')
-    for x in(12,18):
-        s.r(x,10+b,x+1,10+b,'hair'); s.r(x,11+b,x+1,13+b,'w'); 
-    s.r(13,11+b,13,13+b,'br'); s.r(18,11+b,18,13+b,'br'); s.d([(13,12+b),(18,12+b)],'k')
-    s.r(10,14+b,11,14+b,'ch'); s.r(20,14+b,21,14+b,'ch'); s.r(15,13+b,16,13+b,'skd'); s.r(14,15+b,17,15+b,'mo'); s.r(15,15+b,16,15+b,'w'); s.d([(13,14+b),(18,14+b)],'mo')
+    eye(s,11,10+b); eye(s,17,10+b)
+    s.r(10,14+b,11,14+b,'ch'); s.r(20,14+b,21,14+b,'ch'); s.r(15,14+b,16,14+b,'skd'); s.r(14,15+b,17,15+b,'mo'); s.r(15,15+b,16,15+b,'w'); s.d([(13,14+b),(18,14+b)],'mo')
     s.r(11,3+b,20,3+b,'capl'); s.r(10,4+b,21,5+b,'cap'); s.r(8,6+b,23,7+b,'brim'); s.r(8,7+b,23,7+b,'capd'); s.r(9,6+b,12,6+b,'capl')
     s.d([(21,4+b),(22,3+b),(22,2+b),(23,1+b)],'f1'); s.d([(23,2+b),(23,3+b)],'f2'); s.d([(22,5+b)],'g')
     im=outline(s.i); q=im.load()
@@ -80,7 +81,7 @@ def left(f):
     s.r(9,8+b,22,14+b,'sk'); s.r(10,15+b,20,15+b,'sk'); s.r(11,16+b,19,16+b,'skd')
     s.r(16,8+b,22,13+b,'hair'); s.r(17,14+b,21,15+b,'hair'); s.r(9,8+b,22,8+b,'hair'); s.r(15,9+b,15,10+b,'hair'); s.r(18,9+b,21,9+b,'hairl')
     s.r(16,11+b,17,13+b,'sk'); s.r(17,12+b,17,12+b,'skd'); s.r(8,13+b,8,13+b,'sk')
-    s.r(10,10+b,12,10+b,'hair'); s.r(10,11+b,12,13+b,'w'); s.r(10,11+b,11,13+b,'br'); s.r(10,12+b,10,12+b,'k'); s.r(12,14+b,13,14+b,'ch'); s.r(9,15+b,11,15+b,'mo')
+    eye(s,10,10+b); s.r(12,14+b,13,14+b,'ch'); s.r(9,15+b,11,15+b,'mo')
     s.r(11,3+b,19,3+b,'capl'); s.r(10,4+b,21,5+b,'cap'); s.r(8,6+b,23,7+b,'brim'); s.r(8,7+b,23,7+b,'capd'); s.r(9,6+b,12,6+b,'capl')
     s.d([(17,4+b),(18,3+b),(19,2+b),(20,1+b)],'f1'); s.d([(19,3+b),(20,2+b)],'f2'); s.d([(17,5+b)],'g')
     im=outline(s.i);q=im.load()
@@ -110,7 +111,7 @@ def mfront(f,bk=False):
     if bk:
         s.r(12,13+b,19,17+b,'mfd'); s.r(12,21,19,26,'mf'); s.r(14,21,17,24,'bd'); s.r(11,20,20,20,'r')
     else:
-        s.r(15,12+b,16,16+b,'mfl'); s.r(12,14+b,13,15+b,'k'); s.r(18,14+b,19,15+b,'k'); s.d([(12,14+b),(18,14+b)],'w')
+        s.r(15,12+b,16,16+b,'mfl'); s.r(12,13+b,13,16+b,'k'); s.r(11,14+b,14,15+b,'k'); s.r(18,13+b,19,16+b,'k'); s.r(17,14+b,20,15+b,'k'); s.d([(12,14+b),(18,14+b)],'w')
         s.r(14,18+b,17,19+b,'no'); s.r(11,21,20,22,'r'); s.d([(12,21),(15,22),(18,21)],'g'); s.r(14,21+b,17,24,'bd'); s.r(15,25,16,25,'bd'); 
     return outline(s.i)
 def mleft(f):
@@ -123,7 +124,7 @@ def mleft(f):
     s.r(10,14+b,14,21,'mf'); s.r(10,20,14,21,'r'); s.d([(11,20),(13,20)],'g'); s.r(9,18+b,11,23,'bd')
     for i in range(11):
         a=11+i//2+(1 if i%4==1 else 0); s.r(a,11+b-i,a+1,11+b-i,'hnl' if i%2 else 'hn')
-    s.r(8,12+b,13,16+b,'mf'); s.r(5,14+b,9,17+b,'mfl'); s.r(5,15+b,5,16+b,'no'); s.r(8,13+b,9,14+b,'k'); s.d([(8,13+b)],'w'); s.r(14,13+b,16,14+b,'mfd'); s.r(6,18+b,8,19+b,'bd')
+    s.r(8,12+b,13,16+b,'mf'); s.r(5,14+b,9,17+b,'mfl'); s.r(5,15+b,5,16+b,'no'); s.r(9,12+b,10,15+b,'k'); s.r(8,13+b,11,14+b,'k'); s.d([(9,13+b)],'w'); s.r(14,13+b,16,14+b,'mfd'); s.r(6,18+b,8,19+b,'bd')
     return outline(s.i)
 a=sheet(front,left,back,'eshan-host.png'); m=sheet(mfront,mleft,lambda f:mfront(f,True),'markhor.png')
 p=Image.new('RGBA',(2*96+12,128),(214,226,246,255)); p.alpha_composite(a,(0,0)); p.alpha_composite(m,(108,0)); p.resize((p.width*6,p.height*6),0).save('prev.png')
